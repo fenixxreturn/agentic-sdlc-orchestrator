@@ -1,0 +1,25 @@
+[project]
+name = "agentic-sdlc"
+version = "0.1.0"
+description = "LangGraph multi-agent SDLC orchestrator POC: plan -> patch -> review loop over Claude agents"
+authors = [{ name = "Fenix Return" }]
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+    "anthropic>=0.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
